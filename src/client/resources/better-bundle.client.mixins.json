@@ -6,7 +6,8 @@
         "InventoryScreenMixin",
         "AbstractContainerScreenMixin",
         "AbstractRecipeBookScreenMixin",
-        "ContainerEventHandlerMixin"
+        "ContainerEventHandlerMixin",
+        "KeyboardHandlerMixin"
     ],
     "injectors": {
         "defaultRequire": 1
