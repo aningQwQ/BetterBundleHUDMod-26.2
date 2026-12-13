@@ -170,6 +170,13 @@ public abstract class AbstractContainerScreenMixin {
             BundlePanelRenderer.handleSearchKey(event);
             cir.setReturnValue(true);
         }
+        //? if >=26.4 {
+        /*// 26.4:空格是原版容器界面「选择键」,keyPressed 选择分支会 tryPickUpItem 拿起物品并置双击/快速整理状态;
+        // 面板有效可见时空格按下整体让位本 mod(空格字符输入走 charTyped,不受此处拦截影响)。
+        if (event.input() == InputConstants.KEY_SPACE && BundlePanelRenderer.isEffectivelyVisible()) {
+            cir.setReturnValue(true);
+        }
+        *///?}
     }
 
     /** 快速滑动时鼠标事件会在两格之间跳跃，只取当前悬停格会漏掉中间槽位。 */
@@ -273,6 +280,8 @@ public abstract class AbstractContainerScreenMixin {
         return null;
     }
 
+    // 26.4 起 AbstractContainerScreen 不再覆写 mouseScrolled,滚轮注入移至 ContainerEventHandlerMixin 的 >=26.4 分支。
+    //? if <26.4 {
     @Inject(method = "mouseScrolled", at = @At("HEAD"), cancellable = true)
     private void onMouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY,
                                   CallbackInfoReturnable<Boolean> cir) {
@@ -286,6 +295,19 @@ public abstract class AbstractContainerScreenMixin {
             if (handled) cir.setReturnValue(true);
         }
     }
+    //?}
+
+    // 26.4 原版把空格(及回车/小键盘回车)当作容器界面的「选择键」:双击拿起焦点槽位物品、持物松开则放入焦点槽位,
+    // 与本 mod 空格+点击/拖拽批量塞入冲突。面板有效可见时让位空格释放事件(回车/小键盘回车留给原版;
+    // 本 mod 的空格检测是 isKeyDown 状态轮询,不受事件拦截影响;创造模式/配方书打开时 isEffectivelyVisible 为 false,不拦截)。
+    //? if >=26.4 {
+    /*@Inject(method = "keyReleased", at = @At("HEAD"), cancellable = true)
+    private void betterbundle$onKeyReleased(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (event.input() == InputConstants.KEY_SPACE && BundlePanelRenderer.isEffectivelyVisible()) {
+            cir.setReturnValue(true);
+        }
+    }
+    *///?}
 
     private static boolean isSpaceDown() {
         return InputConstants.isKeyDown(InputConstants.KEY_SPACE);

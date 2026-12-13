@@ -67,11 +67,13 @@ processResources {
     inputs.property "version", version
     inputs.property "minecraft_range", project.minecraft_range
     inputs.property "cloth_config_version", project.cloth_config_version
+    inputs.property "loader_version", project.loader_version
 
     filesMatching("fabric.mod.json") {
         expand "version": version,
                "minecraft_range": project.minecraft_range,
-               "cloth_config_version": project.cloth_config_version
+               "cloth_config_version": project.cloth_config_version,
+               "loader_version": project.loader_version
     }
 }
 

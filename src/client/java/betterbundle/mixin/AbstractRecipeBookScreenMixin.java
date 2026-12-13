@@ -69,6 +69,8 @@ public abstract class AbstractRecipeBookScreenMixin {
         BundlePanelRenderer.unfocusSearch();
     }
 
+    // 26.4 起 AbstractRecipeBookScreen 不再覆写 charTyped,字符事件落到 ContainerEventHandler 默认实现,已由 ContainerEventHandlerMixin 覆盖。
+    //? if <26.4 {
     @Inject(method = "charTyped", at = @At("HEAD"), cancellable = true)
     private void onCharTyped(CharacterEvent event, CallbackInfoReturnable<Boolean> cir) {
         if (BundlePanelRenderer.isSearchFocused()) {
@@ -76,6 +78,7 @@ public abstract class AbstractRecipeBookScreenMixin {
             cir.setReturnValue(true);
         }
     }
+    //?}
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void onKeyPressed(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
