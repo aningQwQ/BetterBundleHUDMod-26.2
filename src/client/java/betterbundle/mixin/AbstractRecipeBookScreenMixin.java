@@ -8,7 +8,6 @@ import betterbundle.sort.exec.SortStateMachine;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -68,17 +67,6 @@ public abstract class AbstractRecipeBookScreenMixin {
 
         BundlePanelRenderer.unfocusSearch();
     }
-
-    // 26.4 起 AbstractRecipeBookScreen 不再覆写 charTyped,字符事件落到 ContainerEventHandler 默认实现,已由 ContainerEventHandlerMixin 覆盖。
-    //? if <26.4 {
-    @Inject(method = "charTyped", at = @At("HEAD"), cancellable = true)
-    private void onCharTyped(CharacterEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (BundlePanelRenderer.isSearchFocused()) {
-            BundlePanelRenderer.handleSearchChar(event);
-            cir.setReturnValue(true);
-        }
-    }
-    //?}
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void onKeyPressed(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {

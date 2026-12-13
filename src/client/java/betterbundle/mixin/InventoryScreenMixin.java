@@ -17,17 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class InventoryScreenMixin {
 
     // 26.4 起 extractContents 去掉坐标/partialTick 参数,渲染状态改从 GuiGraphicsExtractor 获取。
-    //? if >=26.4 {
-    /*@Inject(method = "extractContents", at = @At("TAIL"))
+    @Inject(method = "extractContents", at = @At("TAIL"))
     private void onExtractContents(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         betterbundle$onExtractContents(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
     }
-    *///?} else {
-    @Inject(method = "extractContents", at = @At("TAIL"))
-    private void onExtractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        betterbundle$onExtractContents(graphics, mouseX, mouseY, partialTick);
-    }
-    //?}
 
     private void betterbundle$onExtractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         AbstractContainerScreen<?> self = (AbstractContainerScreen<?>) (Object) this;

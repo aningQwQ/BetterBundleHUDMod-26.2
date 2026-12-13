@@ -25,9 +25,8 @@ public interface ContainerEventHandlerMixin {
         }
     }
 
-    // 26.4 起 AbstractContainerScreen 不再覆写 mouseScrolled,滚轮事件走 ContainerEventHandler 默认实现(26.3 的注入点在 AbstractContainerScreenMixin)。
-    //? if >=26.4 {
-    /*@Inject(method = "mouseScrolled", at = @At("HEAD"), cancellable = true)
+    // 26.4 起 AbstractContainerScreen 不再覆写 mouseScrolled,滚轮注入点为 ContainerEventHandler 默认实现(26.3 线保留 AbstractContainerScreen 注入点)。
+    @Inject(method = "mouseScrolled", at = @At("HEAD"), cancellable = true)
     private void betterbundle$onMouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY,
                                               CallbackInfoReturnable<Boolean> cir) {
         Minecraft client = Minecraft.getInstance();
@@ -41,5 +40,4 @@ public interface ContainerEventHandlerMixin {
             if (handled) cir.setReturnValue(true);
         }
     }
-    *///?}
 }

@@ -397,11 +397,7 @@ public final class BundlePanelRenderer {
         // 搜索栏：原版 EditBox（仅 ALL 模式可见）；非 ALL 在同行显示分类标题
         if (isAllMode) {
             layoutSearchBox(lay, true);
-            //? if >=26.4 {
-            /*searchBox().extractWidgetRenderState(graphics);
-            *///?} else {
-            searchBox().extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
-            //?}
+            searchBox().extractWidgetRenderState(graphics);
         } else {
             layoutSearchBox(lay, false);
             String label = currentCategory.getDisplayName();
